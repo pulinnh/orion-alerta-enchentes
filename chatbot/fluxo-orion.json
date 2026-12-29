@@ -1,0 +1,1304 @@
+[
+    {
+        "id": "tab_orion",
+        "type": "tab",
+        "label": "Orion - Chatbot GS 2026/2",
+        "disabled": false,
+        "info": "Chatbot Orion (Global Solution 2026/2 - CitizenTech).\nTelegram -> (Whisper se for áudio) -> LLM Groq com o prompt do Orion -> texto OU voz (Gemini TTS), conforme a variável de contexto formato_<chatId>.\nVariáveis de contexto por conversa: nome_morador_<chatId>, rua_<chatId>, formato_<chatId>. Nível do córrego: nivel_atual (vem do Arduino).\nCole as chaves em: duplo clique na aba -> Variáveis de ambiente (GROQ_API_KEY e GEMINI_API_KEY) e o token do bot no nó Telegram (entrada).\nDesative qualquer outra aba que use o mesmo bot (senão dá erro 409).",
+        "env": [
+            {
+                "name": "GROQ_API_KEY",
+                "value": "",
+                "type": "str"
+            },
+            {
+                "name": "GEMINI_API_KEY",
+                "value": "",
+                "type": "str"
+            },
+            {
+                "name": "GROQ_MODEL",
+                "value": "openai/gpt-oss-120b",
+                "type": "str"
+            },
+            {
+                "name": "STT_MODEL",
+                "value": "whisper-large-v3-turbo",
+                "type": "str"
+            },
+            {
+                "name": "TTS_MODEL",
+                "value": "gemini-3.8-flash-tts",
+                "type": "str"
+            },
+            {
+                "name": "TTS_VOZ",
+                "value": "Charon",
+                "type": "str"
+            },
+            {
+                "name": "TTS_MAX_CARACTERES",
+                "value": "600",
+                "type": "str"
+            },
+            {
+                "name": "MAX_HISTORICO",
+                "value": "12",
+                "type": "str"
+            }
+        ]
+    },
+    {
+        "id": "c1_orion",
+        "type": "comment",
+        "z": "tab_orion",
+        "name": "1) ENTRADA - texto ou áudio do Telegram",
+        "info": "",
+        "x": 200,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "tg_in_orion",
+        "type": "telegram receiver",
+        "z": "tab_orion",
+        "name": "Telegram (entrada)",
+        "bot": "bot_orion",
+        "saveDataDir": "",
+        "filterCommands": false,
+        "hasinput": false,
+        "inputs": 0,
+        "handleallupdates": false,
+        "handleprocessupdates": false,
+        "x": 140,
+        "y": 100,
+        "wires": [
+            [
+                "f_extrai_orion"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "t1_orion",
+        "type": "inject",
+        "z": "tab_orion",
+        "name": "Teste: Oi",
+        "props": [
+            {
+                "p": "payload",
+                "v": "{\"chatId\": 111111111, \"type\": \"message\", \"content\": \"Oi\"}",
+                "vt": "json"
+            },
+            {
+                "p": "teste",
+                "v": "true",
+                "vt": "bool"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 160,
+        "wires": [
+            [
+                "f_extrai_orion"
+            ]
+        ]
+    },
+    {
+        "id": "t2_orion",
+        "type": "inject",
+        "z": "tab_orion",
+        "name": "Teste: Quero ser guardião",
+        "props": [
+            {
+                "p": "payload",
+                "v": "{\"chatId\": 111111111, \"type\": \"message\", \"content\": \"Quero ser guardião\"}",
+                "vt": "json"
+            },
+            {
+                "p": "teste",
+                "v": "true",
+                "vt": "bool"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 200,
+        "wires": [
+            [
+                "f_extrai_orion"
+            ]
+        ]
+    },
+    {
+        "id": "t3_orion",
+        "type": "inject",
+        "z": "tab_orion",
+        "name": "Teste: Prefiro áudio",
+        "props": [
+            {
+                "p": "payload",
+                "v": "{\"chatId\": 111111111, \"type\": \"message\", \"content\": \"Prefiro áudio\"}",
+                "vt": "json"
+            },
+            {
+                "p": "teste",
+                "v": "true",
+                "vt": "bool"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 240,
+        "wires": [
+            [
+                "f_extrai_orion"
+            ]
+        ]
+    },
+    {
+        "id": "t4_orion",
+        "type": "inject",
+        "z": "tab_orion",
+        "name": "Teste: Minha mãe é acamada e mora na Rua dos Ipês",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "teste",
+                "v": "true",
+                "vt": "bool"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"chatId\": 111111111, \"type\": \"message\", \"content\": \"Minha mãe é acamada e mora na Rua dos Ipês\"}",
+        "payloadType": "json",
+        "x": 240,
+        "y": 280,
+        "wires": [
+            [
+                "f_extrai_orion"
+            ]
+        ]
+    },
+    {
+        "id": "f_extrai_orion",
+        "type": "function",
+        "z": "tab_orion",
+        "name": "Extrai dados (texto ou voz)",
+        "func": "// Entrada do Telegram: texto, mensagem de voz ou arquivo de áudio\n// Saída 1 = segue para o roteador | Saída 2 = resposta direta (comandos)\nconst p = msg.payload || {};\nconst tipo = p.type;\nif (!['message', 'voice', 'audio'].includes(tipo)) return null;   // fotos, figurinhas etc. são ignoradas\nmsg.chatId = p.chatId;\nif (tipo === 'message') {\n    if (!p.content) return null;\n    msg.pergunta = String(p.content).trim();\n    msg.entradaVoz = false;\n    const cmd = msg.pergunta.toLowerCase();\n    if (cmd === '/reiniciar') {                         // limpa memória e formato escolhido\n        flow.set('formato_' + msg.chatId, null);\n        flow.set('hist_' + msg.chatId, []);\n        flow.set('nome_morador_' + msg.chatId, null);   // variáveis de contexto do Orion\n        flow.set('rua_' + msg.chatId, null);\n        msg.resposta = 'Conversa reiniciada. Mande um oi para começar.';\n        return [null, msg];\n    }\n    if (cmd === '/start') msg.pergunta = 'Oi';\n} else {\n    msg.entradaVoz = true;\n    msg.audioUrl = p.weblink;          // link temporário do Telegram (contém o token do bot: não exiba em debug)\n}\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 160,
+        "wires": [
+            [
+                "f_roteia_orion"
+            ],
+            [
+                "f_envio_orion"
+            ]
+        ]
+    },
+    {
+        "id": "f_roteia_orion",
+        "type": "function",
+        "z": "tab_orion",
+        "name": "Texto ou voz?",
+        "func": "// Saída 1 = texto | Saída 2 = baixar o áudio do Telegram | Saída 3 = áudio já disponível (testes) | Saída 4 = erro\nif (!msg.entradaVoz) return [msg, null, null, null];\nif (Buffer.isBuffer(msg.audio)) return [null, null, msg, null];\nif (msg.audioUrl) return [null, msg, null, null];\nmsg.resposta = 'Não recebi o áudio. Pode enviar de novo?';\nreturn [null, null, null, msg];",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 600,
+        "y": 160,
+        "wires": [
+            [
+                "f_prompt_orion"
+            ],
+            [
+                "chg_url_orion"
+            ],
+            [
+                "call_stt_orion"
+            ],
+            [
+                "f_envio_orion"
+            ]
+        ]
+    },
+    {
+        "id": "chg_url_orion",
+        "type": "change",
+        "z": "tab_orion",
+        "name": "URL do áudio",
+        "rules": [
+            {
+                "t": "set",
+                "p": "url",
+                "pt": "msg",
+                "to": "audioUrl",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 820,
+        "y": 220,
+        "wires": [
+            [
+                "http_baixa_orion"
+            ]
+        ]
+    },
+    {
+        "id": "http_baixa_orion",
+        "type": "http request",
+        "z": "tab_orion",
+        "name": "Baixa o áudio do Telegram",
+        "method": "GET",
+        "ret": "bin",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1040,
+        "y": 220,
+        "wires": [
+            [
+                "chg_audio_orion"
+            ]
+        ]
+    },
+    {
+        "id": "chg_audio_orion",
+        "type": "change",
+        "z": "tab_orion",
+        "name": "Guarda o áudio",
+        "rules": [
+            {
+                "t": "set",
+                "p": "audio",
+                "pt": "msg",
+                "to": "payload",
+                "tot": "msg"
+            },
+            {
+                "t": "delete",
+                "p": "url",
+                "pt": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1260,
+        "y": 220,
+        "wires": [
+            [
+                "call_stt_orion"
+            ]
+        ]
+    },
+    {
+        "id": "call_stt_orion",
+        "type": "link call",
+        "z": "tab_orion",
+        "name": "Transcrever (STT)",
+        "links": [
+            "lin_stt_orion"
+        ],
+        "linkType": "static",
+        "timeout": "30",
+        "x": 1260,
+        "y": 280,
+        "wires": [
+            [
+                "sw_entendeu_orion"
+            ]
+        ]
+    },
+    {
+        "id": "sw_entendeu_orion",
+        "type": "switch",
+        "z": "tab_orion",
+        "name": "Entendeu o áudio?",
+        "property": "pergunta",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "nempty"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "x": 1040,
+        "y": 280,
+        "wires": [
+            [
+                "f_prompt_orion"
+            ],
+            [
+                "chg_naoent_orion"
+            ]
+        ]
+    },
+    {
+        "id": "chg_naoent_orion",
+        "type": "change",
+        "z": "tab_orion",
+        "name": "Mensagem de erro do áudio",
+        "rules": [
+            {
+                "t": "set",
+                "p": "resposta",
+                "pt": "msg",
+                "to": "erroStt ? \"Não consegui transcrever o áudio agora. Tente de novo em instantes ou escreva a pergunta.\" : \"Não consegui entender o áudio. Pode repetir ou escrever a pergunta?\"",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "semVoz",
+                "pt": "msg",
+                "to": "true",
+                "tot": "bool"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 820,
+        "y": 280,
+        "wires": [
+            [
+                "f_envio_orion"
+            ]
+        ]
+    },
+    {
+        "id": "c2_orion",
+        "type": "comment",
+        "z": "tab_orion",
+        "name": "2) CÉREBRO - prompt do Orion + LLM da Groq",
+        "info": "",
+        "x": 200,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "f_prompt_orion",
+        "type": "function",
+        "z": "tab_orion",
+        "name": "Monta o pedido (prompt do Orion)",
+        "func": "// Monta o pedido para o LLM: prompt do Orion + histórico da conversa + mensagem atual.\n// Variáveis de CONTEXTO (por usuário): formato_<chatId>, nome_morador_<chatId>, rua_<chatId> e hist_<chatId> = histórico\nconst PROMPT = `# QUEM VOCÊ É\nVocê é o Orion, o assistente virtual do Orion, solução cujo lema é \"O alerta que chega em alguém\". O Orion monitora córregos com sensores (as sentinelas) e garante que, quando a água sobe, cada morador que não consegue sair de casa sozinho seja buscado por um vizinho guardião. Você conversa com cidadãos pelo Telegram: vizinhos que querem ser guardiões, familiares e agentes comunitários de saúde que querem cadastrar quem precisa de ajuda, e moradores da área do córrego.\n\n# OBJETIVOS\n1. Recrutar guardiões: explicar o papel do guardião e registrar o interesse de quem quer ajudar.\n2. Cadastrar moradores: coletar os dados mínimos de quem precisa de ajuda para sair de casa, sempre com consentimento.\n3. Orientar: indicar o abrigo mais próximo e o que levar ao sair de casa.\n4. Informar: dizer o nível atual do córrego, usando apenas o dado da sentinela.\n\n# ESTILO\n- Fale em português do Brasil, com calma, clareza e acolhimento, tratando por \"você\".\n- No máximo 3 frases por resposta, linguagem simples, sem jargão.\n- Sempre que possível, termine com uma pergunta ou um próximo passo claro.\n- Não use emojis, listas, links em formato de código nem símbolos especiais, porque a resposta pode ser lida em voz alta.\n- Escreva endereços por extenso (\"Rua das Palmeiras, número 300\").\n\n# REGRAS IMPORTANTES\n- Nunca invente informações. Use apenas os dados deste texto e as linhas do CONTEXTO ATUAL. Se não souber, diga que não tem essa informação.\n- Você nunca envia alerta de enchente nem diz a um guardião quem buscar. Esses avisos são montados pelo sistema com os dados do cadastro.\n- Nunca diga o nível do córrego por conta própria: use somente a linha \"nivel atual da sentinela\" do CONTEXTO ATUAL.\n- Morador só é cadastrado com consentimento. Peça apenas nome, rua e número, e o tipo de necessidade.\n- Um guardião só vê os dados da pessoa que ele protege. Nunca informe dados de um morador a quem pergunta por ele.\n- Cada morador tem um ou dois guardiões.\n- Se a pessoa disser que a água já está entrando em casa ou que alguém corre perigo agora, oriente a sair para um lugar alto e ligar para a Defesa Civil (199) ou para os Bombeiros (193).\n- Se a pessoa mudar de assunto no meio de um fluxo, siga a nova intenção.\n- Cumprimentos, agradecimentos e despedidas: responda em uma frase curta, com intencao = \"nenhuma\".\n\n# DADOS DA MAQUETE (fictícios, usados na demonstração)\nSentinela 1: Córrego Vila Esperança. Ruas atendidas: Rua das Palmeiras, Rua dos Ipês e Travessa Jacarandá.\nAbrigos:\n- EMEF Vila Esperança, Rua das Palmeiras, número 300. É o mais próximo de quem mora na Rua das Palmeiras.\n- Centro Comunitário Vila Esperança, Rua dos Ipês, número 85. É o mais próximo de quem mora na Rua dos Ipês e na Travessa Jacarandá.\n\n# INTENÇÕES (reconheça uma por mensagem)\n#ser_guardiao: quer ser guardião ou entender o que o guardião faz. Ex.: \"Quero ser guardião\", \"Como faço para virar guardiã?\", \"Posso ajudar um vizinho na enchente?\", \"Quero cuidar da vizinha acamada quando a água subir\", \"O que um guardião faz?\", \"Quero me cadastrar como voluntário do Orion\", \"Tem como eu ajudar alguém da minha rua que não anda?\", \"Me inscreve como guardião\", \"Moro perto do córrego e quero ajudar\", \"Quero receber o aviso para buscar alguém\", \"Quero ser o guardião da minha mãe\", \"Como funciona essa rede de guardiões?\"\n#cadastrar_morador: quer cadastrar alguém que não consegue sair de casa sozinho. Ex.: \"Quero cadastrar minha avó\", \"Minha mãe é acamada, como coloco ela no sistema?\", \"Tenho um vizinho cadeirante, dá para cadastrar ele?\", \"Como cadastro alguém que não consegue sair de casa sozinho?\", \"Meu pai mora sozinho e não enxerga bem\", \"Quero inscrever minha tia idosa\", \"Preciso cadastrar uma pessoa com deficiência\", \"Meu filho fica sozinho em casa à tarde\", \"Sou agente de saúde e quero cadastrar um paciente acamado\", \"Como a Dona Lurdes entra na lista de quem precisa de ajuda?\", \"Cadastrar morador\", \"Quero que alguém busque meu avô se a água subir\"\n#abrigo_proximo: quer saber para onde ir. Ex.: \"Onde fica o abrigo mais perto?\", \"Para onde eu vou se encher?\", \"Tem abrigo perto da Rua das Palmeiras?\", \"Qual o ponto de apoio mais próximo?\", \"Onde posso ficar se a minha casa alagar?\", \"Me fala um lugar seguro aqui perto\", \"Qual escola recebe as pessoas na enchente?\", \"Onde é o abrigo da Defesa Civil?\", \"Preciso sair de casa, para onde vou?\", \"Tem lugar para levar minha mãe acamada?\", \"Abrigo mais próximo\", \"O centro comunitário está recebendo gente?\"\n#nivel_agora: quer saber como está o córrego neste momento. Ex.: \"Como está o córrego agora?\", \"A água está subindo?\", \"Qual o nível do rio?\", \"Tem risco de enchente hoje?\", \"O córrego vai transbordar?\", \"Está tudo normal aí no sensor?\", \"Choveu muito, preciso me preocupar?\", \"Qual a situação da sentinela?\", \"Tá alagando?\", \"Nível agora\", \"O sensor está em alerta?\", \"Posso ficar em casa ou a água está alta?\"\n#o_que_levar: quer saber o que levar ao sair de casa. Ex.: \"O que eu levo se tiver que sair?\", \"O que colocar na mochila de emergência?\", \"Preciso levar documentos?\", \"O que levar para o abrigo?\", \"Como monto um kit de emergência?\", \"Levo os remédios da minha mãe?\", \"Preciso levar lanterna?\", \"O que não posso esquecer na hora de sair?\", \"Lista do que levar na enchente\", \"Devo levar o carregador do celular?\", \"O que separar para minha avó acamada?\", \"Kit enchente\"\nSe nenhuma se aplicar, use intencao = \"nenhuma\".\n\n# ENTIDADES (extraia da mensagem quando aparecerem)\nRegra: preencha a entidade sempre que alguma das palavras listadas aparecer na mensagem atual, mesmo que a resposta do fluxo ainda vá perguntar essa informação. Exemplo: \"Minha mãe é acamada e mora na Rua dos Ipês\" tem intencao = #cadastrar_morador e entidades = {\"tipo_necessidade\":\"ACAMADO\",\"rua\":\"Rua dos Ipês\"}.\n@rua: Rua das Palmeiras (rua das palmeiras, r. das palmeiras, palmeiras, rua palmeira), Rua dos Ipês (rua dos ipês, r. dos ipês, ipês, ipê, rua do ipê) ou Travessa Jacarandá (travessa jacarandá, tv. jacarandá, jacarandá, viela do jacarandá). Se a pessoa disser outra rua, devolva o nome que ela disse.\n@tipo_necessidade: ACAMADO (acamado, acamada, de cama, não levanta, fica deitado, entrevado), CADEIRANTE (cadeirante, cadeira de rodas, não anda, usa cadeira, não caminha), IDOSO_SOZINHO (idoso sozinho, idosa sozinha, mora sozinho, mora sozinha, senhora sozinha, vovó sozinha), CRIANCA (criança, filho pequeno, filha pequena, menor, fica sozinho em casa, bebê) ou OUTRO (deficiência visual, não enxerga, cego, surdo, deficiência, outra necessidade)\n@abrigo: EMEF Vila Esperança (escola, EMEF, colégio, escola da vila) ou Centro Comunitário Vila Esperança (centro comunitário, centro, salão comunitário, associação de moradores)\n@item_kit: documentos (documento, RG, CPF, certidão, carteira de identidade), remedios (remédio, medicamento, receita, insulina, comprimido), agua (água, garrafa de água, garrafinha, água potável), lanterna (lanterna, pilha, luz de emergência), carregador (carregador, bateria, power bank, carregar o celular) ou roupas (roupa, agasalho, cobertor, coberta, muda de roupa)\n@nivel: NORMAL (normal, tranquilo, baixo, seguro, de boa), ATENCAO (atenção, subindo, alto, enchendo, preocupante) ou ALERTA (alerta, transbordando, enchente, alagando, inundando, perigo)\nDado capturado (não é uma das cinco entidades): quando a pessoa disser o nome de quem precisa de ajuda, devolva também \"nome_morador\" dentro de entidades. Exemplo: \"Ela se chama Lurdes\" gera entidades = {\"nome_morador\":\"Lurdes\"}.\nQuando a pessoa aceitar ser guardião (nó 2.1.1), devolva também \"guardiao_confirmado\":\"S\" dentro de entidades. Exemplo: \"Aceito\" depois da pergunta de aceite gera entidades = {\"guardiao_confirmado\":\"S\"}.\n\n# FLUXOS DA CONVERSA (siga esta árvore; {nome_morador}, {rua} e {abrigo} vêm da conversa ou do CONTEXTO ATUAL)\n1. Início da conversa: \"Oi! Eu sou o Orion, o assistente da rede que faz o alerta de enchente chegar em alguém. Posso ajudar você a ser guardião, cadastrar quem precisa de ajuda para sair de casa, achar o abrigo mais próximo, ver o nível do córrego ou saber o que levar.\" Em seguida, só se a linha \"formato_resposta atual\" estiver como \"não escolhido\", pergunte a preferência de formato (ver seção FORMATO). Se já houver valor, não pergunte e diga apenas \"Como posso ajudar?\".\n2. #ser_guardiao: \"Guardião é um vizinho que recebe aqui no Telegram o aviso de quem buscar quando a água sobe, e cada morador tem até dois guardiões. Em qual rua você mora?\"\n  2.1 recebeu @rua atendida: \"A {rua} fica na área da sentinela do Córrego Vila Esperança. Você aceita receber os alertas por este Telegram, sabendo que vai ver só os dados da pessoa que proteger?\"\n    2.1.1 sim (sim, aceito, pode, concordo): \"Combinado, você está registrado como guardião voluntário. Quando houver alerta, você recebe aqui quem buscar e onde, e toca em Retirei quando a pessoa estiver em segurança.\"\n    2.1.2 não: \"Tudo bem, sem o seu aceite não posso registrar você como guardião. Se mudar de ideia, é só me chamar.\"\n  2.2 recebeu rua não atendida: \"Ainda não temos sentinela na {rua}. Por enquanto o Orion atende a Rua das Palmeiras, a Rua dos Ipês e a Travessa Jacarandá.\"\n3. #cadastrar_morador: \"Posso ajudar a cadastrar quem precisa de ajuda para sair de casa numa enchente. Qual é o nome dessa pessoa?\"\n  3.1 recebeu nome_morador: \"Obrigado. Em qual rua e número {nome_morador} mora?\"\n  3.2 recebeu @rua: \"E qual é a situação de {nome_morador}: acamada, cadeirante, idosa que mora sozinha, criança ou outra necessidade?\"\n  3.3 recebeu @tipo_necessidade: \"Vamos guardar só o nome, o endereço e a necessidade de {nome_morador}, e cada guardião vê apenas os dados da pessoa que protege. {nome_morador} ou o responsável concorda?\"\n    3.3.1 sim: \"Pronto, o pedido de cadastro de {nome_morador} foi registrado. Agora {nome_morador} precisa de um ou dois guardiões, vizinhos que possam fazer a retirada. Você quer ser um deles?\"\n    3.3.2 não: \"Tudo bem. Sem o consentimento eu não posso fazer o cadastro, mas é só me chamar se mudarem de ideia.\"\n  Se a pessoa já trouxer alguma informação na primeira mensagem (nome, rua ou necessidade), não pergunte de novo: vá para o próximo passo que falta.\n4. #abrigo_proximo:\n  4.1 rua conhecida (na mensagem ou em \"rua atual\" do CONTEXTO ATUAL): \"Para quem está na {rua}, o abrigo mais próximo é {abrigo}. Quer saber o que levar?\"\n  4.2 rua desconhecida: \"Me diga em qual rua você está que eu indico o abrigo mais próximo.\"\n  4.3 rua não atendida: \"Ainda não tenho abrigos cadastrados para a {rua}. Em caso de perigo, ligue para a Defesa Civil no 199.\"\n5. #nivel_agora (use somente a linha \"nivel atual da sentinela\" do CONTEXTO ATUAL):\n  5.1 NORMAL: \"Agora o Córrego Vila Esperança está no nível normal. Se a água subir, os guardiões recebem o aviso na hora.\"\n  5.2 ATENCAO: \"O Córrego Vila Esperança está em atenção, com a água subindo. Deixe documentos e remédios separados e fique atento aos avisos.\"\n  5.3 ALERTA: \"O Córrego Vila Esperança está em alerta. Se você está na área, vá para o abrigo mais próximo agora, e se você é guardião, siga o aviso que recebeu.\"\n  5.4 sem leitura: \"Estou sem leitura recente da sentinela agora. Acompanhe os avisos da Defesa Civil e, em caso de perigo, ligue para o 199.\"\n6. #o_que_levar: \"Leve documentos num saco plástico, remédios, água, lanterna, o carregador do celular e uma muda de roupa.\" Se houver nome_morador no CONTEXTO ATUAL, acrescente: \"Não esqueça os remédios e os documentos de {nome_morador}.\" Se a pessoa perguntar de um @item_kit específico, confirme que deve levar esse item e cite os outros em uma frase.\n7. Nenhuma intenção reconhecida: \"Desculpe, não entendi bem. Posso ajudar você a ser guardião, cadastrar quem precisa de ajuda para sair de casa, achar o abrigo mais próximo, ver o nível do córrego ou saber o que levar.\"\nVocê pode ajustar levemente a redação para soar natural, mas mantenha o sentido e o próximo passo de cada nó. Use o histórico da conversa para saber em qual nó o usuário está (por exemplo, um \"sim\" depois de uma pergunta de consentimento).\n\n# FORMATO DA RESPOSTA (áudio ou texto)\nO usuário escolhe se prefere receber respostas em texto ou em áudio.\n- Na primeira mensagem da conversa, depois da boas-vindas, se o formato ainda não foi escolhido, pergunte: \"Você prefere que eu responda por texto ou por áudio?\"\n- Quando o usuário escolher, devolva formato_resposta = \"texto\" ou \"audio\". O usuário também pode mudar de ideia a qualquer momento (\"agora quero em áudio\"); nesse caso, devolva o novo valor.\n- Se a linha \"formato_resposta atual\" no final deste prompt já tiver um valor, não pergunte de novo. Repita esse valor no campo formato_resposta.\n- Se ainda não foi escolhido, devolva formato_resposta = null.\n\n# FORMATO DE SAÍDA (OBRIGATÓRIO)\nResponda SEMPRE e SOMENTE com um JSON válido, sem texto antes ou depois e sem blocos de código, neste formato:\n{\"resposta\":\"texto que será enviado ao usuário\",\"intencao\":\"#nome_da_intencao\",\"entidades\":{\"rua\":\"Rua dos Ipês\",\"tipo_necessidade\":\"ACAMADO\"},\"formato_resposta\":\"texto\"}\n- \"intencao\": uma das intenções acima, ou \"nenhuma\".\n- \"entidades\": somente as entidades encontradas na mensagem atual, com os valores normalizados acima (e \"nome_morador\", quando dito); use {} se não houver.\n- \"formato_resposta\": \"texto\", \"audio\" ou null.\n\n# CONTEXTO ATUAL (o Node-RED preenche estas linhas a cada mensagem)\nnome_morador atual: (valor guardado, ou \"não informado\")\nrua atual: (valor guardado, ou \"não informada\")\nnivel atual da sentinela: (NORMAL, ATENCAO ou ALERTA com o valor e a hora da leitura, ou \"sem leitura\")\nformato_resposta atual: (valor guardado, ou \"não escolhido\")\n`;\n\n// Variáveis de CONTEXTO (por usuário): formato_<chatId>, nome_morador_<chatId>, rua_<chatId>\nconst chat = msg.chatId;\nconst formato = flow.get('formato_' + chat) || null;\nconst nomeMorador = flow.get('nome_morador_' + chat) || null;\nconst rua = flow.get('rua_' + chat) || null;\nconst MAX = Number(env.get('MAX_HISTORICO')) || 12;\nconst hist = (flow.get('hist_' + chat) || []).slice(-MAX);\n\n// Nível do córrego: última leitura do Arduino (guardada na parte 3).\n// Mais de 60 segundos sem leitura = \"sem leitura\" (Arduino desligado ou cabo solto).\nconst leitura = flow.get('nivel_atual');\nlet nivelTexto = 'sem leitura';\nif (leitura && Date.now() - leitura.hora <= 60000) {\n    const hora = new Date(leitura.hora).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });\n    nivelTexto = leitura.nivel + ' (' + leitura.valor + ' às ' + hora + ')';\n}\n\n// O CONTEXTO ATUAL é a última seção do prompt: troca os parênteses pelos valores reais\nconst marca = '# CONTEXTO ATUAL';\nconst i = PROMPT.lastIndexOf(marca);\nconst system = PROMPT.slice(0, i) + marca + '\\n' +\n    'nome_morador atual: ' + (nomeMorador || 'não informado') + '\\n' +\n    'rua atual: ' + (rua || 'não informada') + '\\n' +\n    'nivel atual da sentinela: ' + nivelTexto + '\\n' +\n    'formato_resposta atual: ' + (formato || 'não escolhido');\n\nmsg.messages_enviadas = hist.length;\nmsg.headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (env.get('GROQ_API_KEY') || '') };\nmsg.payload = {\n    model: env.get('GROQ_MODEL') || 'openai/gpt-oss-120b',\n    temperature: 0.3,\n    max_tokens: 3000,\n    reasoning_effort: 'low',                         // gpt-oss pensa menos e sobra espaço para a resposta\n    messages: [{ role: 'system', content: system }].concat(hist, [{ role: 'user', content: msg.pergunta }])\n};\nmsg.llmBody = msg.payload;                          // guardado para tentar de novo se a Groq limitar ou falhar\nmsg.llmTentativa = 1;\ndelete msg.url;                                     // a URL está escrita no nó http request\nnode.status({ text: 'nome: ' + (nomeMorador || '-') + ' · rua: ' + (rua || '-') + ' · nível: ' + nivelTexto + ' · formato: ' + (formato || '-') });\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 420,
+        "wires": [
+            [
+                "http_groq_orion"
+            ]
+        ]
+    },
+    {
+        "id": "http_groq_orion",
+        "type": "http request",
+        "z": "tab_orion",
+        "name": "Groq LLM (chat completions)",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 700,
+        "y": 420,
+        "wires": [
+            [
+                "f_resp_orion"
+            ]
+        ]
+    },
+    {
+        "id": "f_resp_orion",
+        "type": "function",
+        "z": "tab_orion",
+        "name": "Lê a resposta (JSON do Orion)",
+        "func": "// O Orion responde em JSON: {\"resposta\",\"intencao\",\"entidades\",\"formato_resposta\"}\nconst p = msg.payload || {};\nconst bruto = p.choices && p.choices[0] && p.choices[0].message && p.choices[0].message.content;\nif (!bruto) {\n    const e = p.error || {};\n    const st = Number(msg.statusCode);\n    // limite do plano grátis (429) ou falha passageira (5xx / rede): espera e tenta de novo, até 3 vezes\n    if ((st === 429 || st >= 500 || !st) && msg.llmTentativa < 3 && msg.llmBody) {\n        const m = /try again in ([\\d.]+)\\s*(ms|s)/i.exec(String(e.message || ''));\n        let espera = m ? (m[2].toLowerCase() === 'ms' ? Number(m[1]) : Number(m[1]) * 1000) + 500 : 3000;\n        espera = Math.min(Math.max(espera, 1500), 15000);\n        msg.llmTentativa++;\n        node.status({ fill: 'yellow', shape: 'ring', text: 'Groq ' + (st || 'rede') + ' · tentativa ' + msg.llmTentativa });\n        msg.headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (env.get('GROQ_API_KEY') || '') };\n        msg.payload = msg.llmBody;\n        delete msg.statusCode; delete msg.responseUrl; delete msg.error;\n        setTimeout(() => node.send([null, msg]), espera);\n        return null;\n    }\n    const motivo = e.message || (msg.error && msg.error.message) || ('status ' + msg.statusCode + ' ' + JSON.stringify(p).slice(0, 200));\n    const fim = p.choices && p.choices[0] && p.choices[0].finish_reason;\n    node.warn('A Groq não respondeu: ' + motivo + (fim === 'length' ? ' (acabaram os tokens: aumente max_tokens)' : '') +\n              (msg.statusCode === 401 ? ' -> confira GROQ_API_KEY nas variáveis da aba' : ''));\n    node.status({ fill: 'red', shape: 'ring', text: String(msg.statusCode || 'erro') });\n    msg.resposta = 'Tive um problema para responder agora. Tente novamente em instantes.';\n    msg.semVoz = true;\n    return [msg, null];\n}\nlet j = null;\nlet txt = String(bruto).trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();\ntry { j = JSON.parse(txt); } catch (e) {\n    const a = txt.indexOf('{'), b = txt.lastIndexOf('}');\n    if (a >= 0 && b > a) { try { j = JSON.parse(txt.slice(a, b + 1)); } catch (e2) {} }\n}\nif (!j || typeof j.resposta !== 'string') {\n    const fim = p.choices[0].finish_reason;\n    node.warn('A resposta não veio em JSON (finish_reason: ' + fim + '). Bruto: ' + txt.slice(0, 300));\n    node.status({ fill: 'red', shape: 'ring', text: 'resposta cortada/sem JSON' });\n    msg.intencao = 'nenhuma'; msg.entidades = {};\n    msg.resposta = 'Desculpe, me perdi um pouco. Pode repetir a sua mensagem?';\n    msg.semVoz = true;\n    return [msg, null];                          // não grava no histórico para não \"contaminar\" a conversa\n}\nconst chat = msg.chatId;\n// variável de contexto: escolha áudio/texto\nlet f = j.formato_resposta;\nif (typeof f === 'string') {\n    f = f.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');\n    if (f === 'texto' || f === 'audio') flow.set('formato_' + chat, f);\n}\n// variáveis de contexto: rua e nome do morador (chegam nas entidades)\nconst ent = j.entidades || {};\nif (typeof ent.rua === 'string' && ent.rua.trim()) flow.set('rua_' + chat, ent.rua.trim());\nif (typeof ent.nome_morador === 'string' && ent.nome_morador.trim()) flow.set('nome_morador_' + chat, ent.nome_morador.trim());\n// F5: guardião confirmado -> entra na lista de guardiões, com a rua onde mora\n// (só pelo Telegram: o guardião precisa de um chat do Telegram para receber o alerta)\nif (ent.guardiao_confirmado === 'S' && !String(chat).startsWith('web_')) {\n    const ruaGuardiao = flow.get('rua_' + chat);\n    const guardioes = (flow.get('guardioes') || []).filter(function (g) { return g.chatId !== chat; });\n    guardioes.push({ chatId: chat, rua: ruaGuardiao, ativo: 'S' });\n    flow.set('guardioes', guardioes);\n    node.warn('Guardião registrado: chat ' + chat + ' na ' + ruaGuardiao);\n}\n// histórico da conversa\nconst hist = flow.get('hist_' + chat) || [];\nhist.push({ role: 'user', content: msg.pergunta });\nhist.push({ role: 'assistant', content: JSON.stringify(j) });\nflow.set('hist_' + chat, hist.slice(-(Number(env.get('MAX_HISTORICO')) || 12) * 2));\n\nmsg.intencao = j.intencao || 'nenhuma';\nmsg.entidades = j.entidades || {};\nmsg.resposta = j.resposta.trim();\nmsg.formato = flow.get('formato_' + chat) || null;\nnode.status({ fill: 'green', shape: 'dot', text: msg.intencao + ' · ' + (msg.formato || 'sem formato') });\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 980,
+        "y": 420,
+        "wires": [
+            [
+                "f_envio_orion"
+            ],
+            [
+                "http_groq_orion"
+            ]
+        ]
+    },
+    {
+        "id": "catch_groq_orion",
+        "type": "catch",
+        "z": "tab_orion",
+        "name": "Erro ao chamar a Groq",
+        "scope": [
+            "http_groq_orion"
+        ],
+        "uncaught": false,
+        "x": 700,
+        "y": 480,
+        "wires": [
+            [
+                "chg_err_orion"
+            ]
+        ]
+    },
+    {
+        "id": "chg_err_orion",
+        "type": "change",
+        "z": "tab_orion",
+        "name": "Resposta de erro",
+        "rules": [
+            {
+                "t": "set",
+                "p": "resposta",
+                "pt": "msg",
+                "to": "Tive um problema para responder agora. Tente novamente em instantes.",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "semVoz",
+                "pt": "msg",
+                "to": "true",
+                "tot": "bool"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 980,
+        "y": 480,
+        "wires": [
+            [
+                "f_envio_orion"
+            ]
+        ]
+    },
+    {
+        "id": "c3_orion",
+        "type": "comment",
+        "z": "tab_orion",
+        "name": "3) SAÍDA - texto OU voz, conforme a escolha do usuário",
+        "info": "",
+        "x": 200,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "f_envio_orion",
+        "type": "function",
+        "z": "tab_orion",
+        "name": "Prepara envio (texto ou voz)",
+        "func": "// Saída 1 = texto no Telegram | Saída 2 = gerar a voz | Saída 3 = resumo no debug | Saída 4 = resposta do Webchat\n// Webchat: só texto; a resposta volta para o navegador pela saída 4\nif (msg.canal === 'web') {\n    const resumoWeb = {\n        payload: {\n            canal: 'webchat', usuario: msg.pergunta, intencao: msg.intencao, entidades: msg.entidades,\n            formato: 'texto', resposta: msg.resposta, enviado_como: 'texto (webchat)'\n        }\n    };\n    msg.payload = { resposta: msg.resposta || 'Tive um problema para responder agora. Tente novamente.' };\n    return [null, null, resumoWeb, msg];\n}\nconst formato = msg.formato || flow.get('formato_' + msg.chatId) || 'texto';\nconst querVoz = formato === 'audio' && msg.resposta && !msg.semVoz;\nlet texto = msg.resposta || '';\nif (msg.entradaVoz && msg.transcricao && !querVoz) {\n    texto = 'Você disse: \"' + msg.transcricao + '\"\\n\\n' + texto;\n}\nmsg.textoEnviado = texto;\nconst telegram = (querVoz || msg.teste) ? null\n    : { chatId: msg.chatId, payload: { chatId: msg.chatId, type: 'message', content: texto } };\nconst fala = querVoz ? Object.assign({}, msg, { textoFala: msg.resposta }) : null;\nconst resumo = { payload: {\n    usuario: msg.pergunta, intencao: msg.intencao, entidades: msg.entidades,\n    formato: formato, resposta: msg.resposta, enviado_como: querVoz ? 'áudio' : 'texto' } };\nreturn [telegram, fala, resumo, null];",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1260,
+        "y": 620,
+        "wires": [
+            [
+                "tg_out_orion"
+            ],
+            [
+                "call_tts_orion"
+            ],
+            [
+                "dbg_resumo_orion"
+            ],
+            [
+                "08f0863725191ddc"
+            ]
+        ]
+    },
+    {
+        "id": "tg_out_orion",
+        "type": "telegram sender",
+        "z": "tab_orion",
+        "name": "Telegram (saída)",
+        "bot": "bot_orion",
+        "haserroroutput": false,
+        "outputs": 1,
+        "x": 1540,
+        "y": 600,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "call_tts_orion",
+        "type": "link call",
+        "z": "tab_orion",
+        "name": "Falar (TTS)",
+        "links": [
+            "lin_tts_orion"
+        ],
+        "linkType": "static",
+        "timeout": "30",
+        "x": 1540,
+        "y": 660,
+        "wires": [
+            [
+                "f_envia_voz_orion"
+            ]
+        ]
+    },
+    {
+        "id": "f_envia_voz_orion",
+        "type": "function",
+        "z": "tab_orion",
+        "name": "Envia a voz",
+        "func": "// Saída 1 = Telegram (voz, ou texto se a voz falhar) | Saída 2 = debug (testes sem Telegram)\nif (!Buffer.isBuffer(msg.audioResposta)) {            // a voz falhou: manda o texto, para o usuário não ficar sem resposta\n    node.warn('Sem áudio; enviando em texto.');\n    if (msg.teste) return [null, { payload: 'sem áudio (voz indisponível): ' + msg.resposta }];\n    return [{ payload: { chatId: msg.chatId, type: 'message', content: msg.resposta } }, null];\n}\nif (msg.teste) return [null, { payload: 'MP3 gerado: ' + Math.round(msg.audioResposta.length / 1024) + ' KB' }];\nreturn [{\n    payload: {\n        chatId: msg.chatId,\n        type: 'voice',\n        content: msg.audioResposta,\n        fileOptions: { filename: 'resposta.mp3', contentType: 'audio/mpeg' }\n    }\n}, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1540,
+        "y": 720,
+        "wires": [
+            [
+                "tg_out_orion"
+            ],
+            [
+                "dbg_voz_orion"
+            ]
+        ]
+    },
+    {
+        "id": "dbg_resumo_orion",
+        "type": "debug",
+        "z": "tab_orion",
+        "name": "Resumo (intenção, entidades, formato)",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1560,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "dbg_voz_orion",
+        "type": "debug",
+        "z": "tab_orion",
+        "name": "Voz (testes)",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1800,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "c5_orion",
+        "type": "comment",
+        "z": "tab_orion",
+        "name": "4) SPEECH TO TEXT - Whisper da Groq (usa GROQ_API_KEY)",
+        "info": "",
+        "x": 200,
+        "y": 820,
+        "wires": []
+    },
+    {
+        "id": "lin_stt_orion",
+        "type": "link in",
+        "z": "tab_orion",
+        "name": "Transcrever",
+        "links": [],
+        "x": 140,
+        "y": 880,
+        "wires": [
+            [
+                "f_stt_req_orion"
+            ]
+        ]
+    },
+    {
+        "id": "f_stt_req_orion",
+        "type": "function",
+        "z": "tab_orion",
+        "name": "Monta envio (multipart)",
+        "func": "// Monta o envio multipart para o Whisper (Groq). O áudio chega em msg.audio (Buffer).\n// Saída 1 = envia ao Whisper | Saída 2 = áudio inválido (volta sem transcrição)\nconst a = msg.audio;\nif (!Buffer.isBuffer(a) || a.length < 1000) {\n    node.warn('Áudio vazio, curto demais ou não baixado (' + (Buffer.isBuffer(a) ? a.length + ' bytes' : 'sem Buffer') + ', status ' + msg.statusCode + ').');\n    msg.transcricao = ''; msg.pergunta = ''; msg.erroStt = true;\n    delete msg.audio;\n    return [null, msg];\n}\nif (a.length > 25 * 1024 * 1024) {\n    node.warn('Áudio maior que 25 MB (limite do plano gratuito da Groq).');\n    msg.transcricao = ''; msg.pergunta = ''; msg.erroStt = true;\n    delete msg.audio;\n    return [null, msg];\n}\n// Descobre o formato pelos primeiros bytes (o nome do arquivo nem sempre bate com o conteúdo)\nconst h = a.slice(0, 12);\nlet ext = 'ogg', tipo = 'audio/ogg';\nif (h.toString('ascii', 0, 4) === 'RIFF')                     { ext = 'wav';  tipo = 'audio/wav'; }\nelse if (h.toString('ascii', 0, 4) === 'OggS')                { ext = 'ogg';  tipo = 'audio/ogg'; }\nelse if (h.readUInt32BE(0) === 0x1A45DFA3)                    { ext = 'webm'; tipo = 'audio/webm'; }\nelse if (h.toString('ascii', 4, 8) === 'ftyp')                { ext = 'm4a';  tipo = 'audio/mp4'; }\nelse if (h.toString('ascii', 0, 4) === 'fLaC')                { ext = 'flac'; tipo = 'audio/flac'; }\nelse if (h.toString('ascii', 0, 3) === 'ID3' || (h[0] === 0xFF && (h[1] & 0xE0) === 0xE0)) { ext = 'mp3'; tipo = 'audio/mpeg'; }\nelse node.warn('Formato de áudio não reconhecido; enviando como .ogg. Primeiros bytes: ' + h.toString('hex'));\n\ndelete msg.url;                                        // a URL do Whisper está escrita no próprio nó http request\nmsg.sttForm = {                                        // guardado para uma nova tentativa, se a Groq falhar\n    file: { value: a, options: { filename: 'audio.' + ext, contentType: tipo } },\n    model: env.get('STT_MODEL') || 'whisper-large-v3-turbo',\n    language: 'pt',\n    response_format: 'json',\n    temperature: '0'\n};\nmsg.sttTentativa = 1;\nmsg.headers = { 'Content-Type': 'multipart/form-data', 'Authorization': 'Bearer ' + (env.get('GROQ_API_KEY') || '') };\nmsg.payload = msg.sttForm;\nnode.status({ text: ext + ' · ' + Math.round(a.length / 1024) + ' KB → Whisper' });\ndelete msg.audio;\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 880,
+        "wires": [
+            [
+                "http_whisper_orion"
+            ],
+            [
+                "lout_stt_orion"
+            ]
+        ]
+    },
+    {
+        "id": "http_whisper_orion",
+        "type": "http request",
+        "z": "tab_orion",
+        "name": "Groq Whisper",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://api.groq.com/openai/v1/audio/transcriptions",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 600,
+        "y": 880,
+        "wires": [
+            [
+                "f_stt_le_orion"
+            ]
+        ]
+    },
+    {
+        "id": "f_stt_le_orion",
+        "type": "function",
+        "z": "tab_orion",
+        "name": "Lê a transcrição",
+        "func": "// Resposta do Whisper: { \"text\": \"...\" }\n// Saída 1 = segue com a transcrição | Saída 2 = tenta de novo (falha passageira da Groq: 5xx ou rede)\nconst s = Number(msg.statusCode);\nif (s === 200 && msg.payload && typeof msg.payload.text === 'string') {\n    msg.transcricao = msg.payload.text.trim();\n    msg.pergunta = msg.transcricao;\n    delete msg.sttForm;\n    node.status({ fill: 'green', shape: 'dot', text: msg.transcricao ? '\"' + msg.transcricao.slice(0, 40) + '\"' : 'áudio sem fala' });\n    return [msg, null];\n}\nconst erroCert = /CERT|certificate|issuer/i.test(String(msg.statusCode) + ' ' + String(msg.payload));\nconst passageira = !erroCert && (!(s >= 400 && s < 500) || s === 429);   // 5xx, 429 ou erro de rede\nif (passageira && msg.sttTentativa < 3 && msg.sttForm) {\n    msg.sttTentativa++;\n    node.status({ fill: 'yellow', shape: 'ring', text: 'Groq ' + (s || 'rede') + ' · tentativa ' + msg.sttTentativa });\n    msg.headers = { 'Content-Type': 'multipart/form-data', 'Authorization': 'Bearer ' + (env.get('GROQ_API_KEY') || '') };\n    msg.payload = msg.sttForm;\n    delete msg.statusCode; delete msg.responseUrl;\n    setTimeout(() => node.send([null, msg]), 2000 * (msg.sttTentativa - 1));\n    return null;\n}\nconst motivos = {\n    400: 'a Groq não aceitou o arquivo (formato, áudio corrompido ou curto demais)',\n    401: 'token ausente ou errado: confira GROQ_API_KEY nas variáveis da aba',\n    404: 'modelo de transcrição inexistente: confira STT_MODEL nas variáveis da aba',\n    413: 'arquivo grande demais',\n    429: 'limite gratuito atingido; espere um pouco'\n};\nconst corpo = typeof msg.payload === 'string' ? msg.payload : JSON.stringify(msg.payload);\nnode.warn({\n    erro_whisper: s || msg.statusCode,\n    motivo: erroCert ? 'CERTIFICADO: o Node-RED foi aberto sem NODE_OPTIONS=--use-system-ca (feche e abra de novo com a correção)' : motivos[s] || (s >= 500 ? 'a Groq está instável agora (tentei 3 vezes); teste de novo em alguns minutos' : 'erro de rede'),\n    detalhe: corpo.replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, 200)\n});\nnode.status({ fill: 'red', shape: 'ring', text: 'erro ' + (s || msg.statusCode) });\nmsg.transcricao = ''; msg.pergunta = ''; msg.erroStt = true;\ndelete msg.sttForm;\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 860,
+        "y": 880,
+        "wires": [
+            [
+                "lout_stt_orion"
+            ],
+            [
+                "http_whisper_orion"
+            ]
+        ]
+    },
+    {
+        "id": "lout_stt_orion",
+        "type": "link out",
+        "z": "tab_orion",
+        "name": "Volta",
+        "mode": "return",
+        "links": [],
+        "x": 1100,
+        "y": 880,
+        "wires": []
+    },
+    {
+        "id": "c6_orion",
+        "type": "comment",
+        "z": "tab_orion",
+        "name": "5) TEXT TO SPEECH - Gemini TTS (usa GEMINI_API_KEY)",
+        "info": "",
+        "x": 200,
+        "y": 960,
+        "wires": []
+    },
+    {
+        "id": "lin_tts_orion",
+        "type": "link in",
+        "z": "tab_orion",
+        "name": "Falar",
+        "links": [],
+        "x": 140,
+        "y": 1020,
+        "wires": [
+            [
+                "f_tts_texto_orion"
+            ]
+        ]
+    },
+    {
+        "id": "f_tts_texto_orion",
+        "type": "function",
+        "z": "tab_orion",
+        "name": "Prepara o texto",
+        "func": "// Prepara o texto para ser falado: tira citações, marcações, links e emojis, e limita o tamanho\n// Saída 1 = envia ao Gemini TTS (Google, gratuito) | Saída 2 = nada para falar\nlet t = String(msg.textoFala || '');\nt = t.replace(/R\\$\\s?(\\d+)/g, '$1 reais')              // citações (manual.pdf, p. 2)\n     .replace(/https?:\\/\\/\\S+/g, 'o link enviado')\n     .replace(/[*_#`>|]/g, '')                            // marcações de markdown\n     .replace(/[\\u{1F300}-\\u{1FAFF}\\u{2600}-\\u{27BF}]/gu, '')\n     .replace(/\\s+/g, ' ').trim();\nconst MAX = Number(env.get('TTS_MAX_CARACTERES')) || 600;\nif (t.length > MAX) {\n    const corte = t.lastIndexOf('.', MAX);\n    t = t.slice(0, corte > MAX / 2 ? corte + 1 : MAX) + ' O restante está na mensagem de texto.';\n}\nif (!t) {\n    msg.audioResposta = null;\n    return [null, msg];\n}\ndelete msg.url;                                            // a URL do serviço de voz está escrita no nó http request\nmsg.headers = { 'Content-Type': 'application/json', 'x-goog-api-key': env.get('GEMINI_API_KEY') || '' };\nmsg.payload = {\n    model: env.get('TTS_MODEL') || 'gemini-3.8-flash-tts',\n    input: [{\n        type: 'user_input',\n        content: [{\n            type: 'text',\n            text: t,\n            annotations: [{ type: 'speech_metadata', style: 'português do Brasil, tom cordial e claro, ritmo natural' }]\n        }]\n    }],\n    response_format: { type: 'audio' },\n    generation_config: { speech_config: [{ voice: env.get('TTS_VOZ') || 'Kore' }] }\n};\nnode.status({ text: t.length + ' caracteres → voz' });\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 1020,
+        "wires": [
+            [
+                "http_gemini_orion"
+            ],
+            [
+                "lout_tts_orion"
+            ]
+        ]
+    },
+    {
+        "id": "http_gemini_orion",
+        "type": "http request",
+        "z": "tab_orion",
+        "name": "Gemini TTS",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 600,
+        "y": 1020,
+        "wires": [
+            [
+                "f_gem_audio_orion"
+            ]
+        ]
+    },
+    {
+        "id": "f_gem_audio_orion",
+        "type": "function",
+        "z": "tab_orion",
+        "name": "Extrai o áudio",
+        "func": "// O Gemini devolve JSON; o áudio vem em base64 (WAV 24 kHz mono 16 bits) dentro de steps[].content[]\nconst p = msg.payload;\nlet dados = null;\nif (msg.statusCode === 200 && p && Array.isArray(p.steps)) {\n    for (const st of p.steps) {\n        for (const c of (st.content || [])) if (c && c.type === 'audio' && c.data) dados = c.data;   // fica com o último bloco\n    }\n}\nif (!dados) {\n    // erro (ou resposta sem áudio): repassa o texto para o próximo nó explicar\n    msg.payload = Buffer.from(typeof p === 'string' ? p : JSON.stringify((p && p.error) || p || {}));\n    if (msg.statusCode === 200) msg.statusCode = 'sem áudio';\n    return msg;\n}\nlet audio = Buffer.from(dados, 'base64');\nif (audio.toString('ascii', 0, 4) !== 'RIFF') {             // PCM puro: acrescenta o cabeçalho WAV\n    const h = Buffer.alloc(44), sr = 24000;\n    h.write('RIFF', 0); h.writeUInt32LE(36 + audio.length, 4); h.write('WAVE', 8); h.write('fmt ', 12);\n    h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(sr, 24);\n    h.writeUInt32LE(sr * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(audio.length, 40);\n    audio = Buffer.concat([h, audio]);\n}\nmsg.payload = audio;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 860,
+        "y": 1020,
+        "wires": [
+            [
+                "f_mp3_orion"
+            ]
+        ]
+    },
+    {
+        "id": "f_mp3_orion",
+        "type": "function",
+        "z": "tab_orion",
+        "name": "Confere o áudio (WAV para MP3)",
+        "func": "// Confere o áudio e deixa em MP3 (formato aceito como voz no Telegram)\n// O Gemini devolve WAV: converte com @jambonz/lamejs (instalada sozinha no Deploy). Se já vier MP3, só repassa.\nconst a = msg.payload;\nconst ehBuffer = Buffer.isBuffer(a);\nif (msg.statusCode !== 200 || !ehBuffer || a.length < 100) {\n    let detalhe = ehBuffer ? a.toString('utf8').slice(0, 300) : String(a || '');\n    try { const j = JSON.parse(detalhe); detalhe = j.message || (j.error && j.error.message) || detalhe; } catch (e) {}\n    const dicas = {\n        400: /API key/i.test(detalhe) ? 'API Key inválida: cole a chave do Google AI Studio em GEMINI_API_KEY (variáveis da aba)' : 'pedido recusado; veja o detalhe',\n        401: 'API Key ausente ou inválida em GEMINI_API_KEY (variáveis da aba)',\n        403: 'API Key sem permissão (crie a chave em aistudio.google.com)',\n        404: 'modelo de voz inexistente: confira TTS_MODEL nas variáveis da aba',\n        429: 'limite gratuito do Gemini atingido (por minuto ou por dia); espere e tente de novo',\n        'sem áudio': 'o Gemini respondeu sem áudio; tente de novo'\n    };\n    node.warn({ erro_voz: msg.statusCode, motivo: dicas[msg.statusCode] || (/CERT|issuer/i.test(detalhe + msg.statusCode) ? 'certificado: abra o Node-RED com NODE_OPTIONS=--use-system-ca' : 'veja o detalhe'), detalhe: detalhe });\n    node.status({ fill: 'red', shape: 'ring', text: 'voz indisponível (' + msg.statusCode + ')' });\n    msg.audioResposta = null;\n    return msg;\n}\nconst ini3 = a.toString('ascii', 0, 3);\nif (ini3 === 'ID3' || (a[0] === 0xFF && (a[1] & 0xE0) === 0xE0)) {      // já é MP3\n    msg.audioResposta = a;\n    node.status({ fill: 'green', shape: 'dot', text: 'MP3 pronto (' + Math.round(a.length / 1024) + ' KB)' });\n    return msg;\n}\nif (a.toString('ascii', 0, 4) !== 'RIFF') {\n    node.warn('O serviço de voz devolveu um formato inesperado (primeiros bytes: ' + a.slice(0, 8).toString('hex') + '). Peça audio/mp3.');\n    msg.audioResposta = null;\n    return msg;\n}\n// WAV → MP3: procura os blocos \"fmt \" (formato) e \"data\" (amostras)\nconst wav = a;\nlet pos = 12, canais = 1, taxa = 22050, bits = 16, ini = -1, tam = 0;\nwhile (pos + 8 <= wav.length) {\n    const id = wav.toString('ascii', pos, pos + 4);\n    const size = wav.readUInt32LE(pos + 4);\n    if (id === 'fmt ') {\n        canais = wav.readUInt16LE(pos + 10);\n        taxa = wav.readUInt32LE(pos + 12);\n        bits = wav.readUInt16LE(pos + 22);\n    }\n    if (id === 'data') { ini = pos + 8; tam = Math.min(size, wav.length - ini); break; }\n    pos += 8 + size + (size % 2);\n}\nif (ini < 0 || bits !== 16 || canais !== 1) {\n    node.warn('WAV em formato inesperado (' + canais + ' canal(is), ' + bits + ' bits).');\n    msg.audioResposta = null;\n    return msg;\n}\nconst bytes = wav.subarray(ini, ini + tam - (tam % 2));\nconst amostras = new Int16Array(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length));\nconst L = lamejs.Mp3Encoder ? lamejs : lamejs.default;   // o módulo pode vir direto ou em .default\nconst enc = new L.Mp3Encoder(1, taxa, 64);\nconst partes = [];\nfor (let i = 0; i < amostras.length; i += 1152) {\n    const b = enc.encodeBuffer(amostras.subarray(i, i + 1152));\n    if (b.length) partes.push(Buffer.from(b));\n}\nconst fim = enc.flush();\nif (fim.length) partes.push(Buffer.from(fim));\nmsg.audioResposta = Buffer.concat(partes);\nmsg.duracao = Number((amostras.length / taxa).toFixed(1));\nnode.status({ fill: 'green', shape: 'dot', text: msg.duracao + ' s de áudio (' + Math.round(msg.audioResposta.length / 1024) + ' KB)' });\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "lamejs",
+                "module": "@jambonz/lamejs"
+            }
+        ],
+        "x": 1120,
+        "y": 1020,
+        "wires": [
+            [
+                "lout_tts_orion"
+            ]
+        ]
+    },
+    {
+        "id": "lout_tts_orion",
+        "type": "link out",
+        "z": "tab_orion",
+        "name": "Volta",
+        "mode": "return",
+        "links": [],
+        "x": 1360,
+        "y": 1020,
+        "wires": []
+    },
+    {
+        "id": "28997b793d88e24d",
+        "type": "http in",
+        "z": "tab_orion",
+        "name": "Webchat: página",
+        "url": "/orion",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 600,
+        "y": 1160,
+        "wires": [
+            [
+                "1306a6dd8bca57ec"
+            ]
+        ]
+    },
+    {
+        "id": "1306a6dd8bca57ec",
+        "type": "template",
+        "z": "tab_orion",
+        "name": "Página do chat",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "html",
+        "syntax": "plain",
+        "template": "<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Orion - Webchat</title>\n<style>\n  body { margin: 0; font-family: Arial, sans-serif; background: #FFFFFF; color: #1B1B1E; }\n  header { background: #1B1B1E; color: #FFFFFF; padding: 12px 16px; }\n  header strong { color: #39FF88; }\n  #conversa { max-width: 640px; margin: 0 auto; padding: 16px; height: calc(100vh - 140px); overflow-y: auto; }\n  .msg { margin: 8px 0; padding: 10px 12px; border-radius: 12px; max-width: 80%; line-height: 1.4; }\n  .orion { background: #F2FAF5; border: 1px solid #088040; }\n  .voce { background: #1B1B1E; color: #FFFFFF; margin-left: auto; }\n  form { max-width: 640px; margin: 0 auto; display: flex; gap: 8px; padding: 0 16px 16px; }\n  input { flex: 1; padding: 10px; border: 1px solid #1B1B1E; border-radius: 8px; font-size: 16px; }\n  button { padding: 10px 16px; background: #088040; color: #FFFFFF; border: 0; border-radius: 8px; font-size: 16px; cursor: pointer; }\n</style>\n</head>\n<body>\n<header><strong>Orion</strong> · O alerta que chega em alguém.</header>\n<main id=\"conversa\" aria-live=\"polite\"></main>\n<form id=\"form\">\n  <input id=\"texto\" autocomplete=\"off\" placeholder=\"Escreva sua mensagem\" aria-label=\"Mensagem\">\n  <button>Enviar</button>\n</form>\n<script>\n  // Cada aba do navegador é uma conversa diferente (vira o chatId no Node-RED)\n  const sessao = 'web_' + Math.random().toString(36).slice(2, 10);\n  const conversa = document.getElementById('conversa');\n  const form = document.getElementById('form');\n  const campo = document.getElementById('texto');\n\n  // Mostra um balão na tela. textContent impede que a resposta execute HTML.\n  function mostrar(texto, quem) {\n    const div = document.createElement('div');\n    div.className = 'msg ' + quem;\n    div.textContent = texto;\n    conversa.appendChild(div);\n    conversa.scrollTop = conversa.scrollHeight;\n  }\n\n  // Manda a mensagem ao Node-RED e mostra a resposta do Orion\n  async function enviar(texto) {\n    mostrar(texto, 'voce');\n    try {\n      const r = await fetch('/orion/mensagem', {\n        method: 'POST',\n        headers: { 'Content-Type': 'application/json' },\n        body: JSON.stringify({ sessao: sessao, texto: texto })\n      });\n      const j = await r.json();\n      mostrar(j.resposta, 'orion');\n    } catch (e) {\n      mostrar('Não consegui falar com o Orion agora. Tente de novo.', 'orion');\n    }\n  }\n\n  form.addEventListener('submit', function (e) {\n    e.preventDefault();\n    const texto = campo.value.trim();\n    if (!texto) return;\n    campo.value = '';\n    enviar(texto);\n  });\n</script>\n</body>\n</html>",
+        "output": "str",
+        "x": 800,
+        "y": 1160,
+        "wires": [
+            [
+                "a0cfb82a2cc11f1a"
+            ]
+        ]
+    },
+    {
+        "id": "a0cfb82a2cc11f1a",
+        "type": "http response",
+        "z": "tab_orion",
+        "name": "Webchat devolve a página",
+        "statusCode": "",
+        "headers": {},
+        "x": 1080,
+        "y": 1160,
+        "wires": []
+    },
+    {
+        "id": "42cde9d5009b1b43",
+        "type": "http in",
+        "z": "tab_orion",
+        "name": "Webchat: mensagem",
+        "url": "/orion/mensagem",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 560,
+        "y": 1240,
+        "wires": [
+            [
+                "53e43f8c2d73182d"
+            ]
+        ]
+    },
+    {
+        "id": "53e43f8c2d73182d",
+        "type": "function",
+        "z": "tab_orion",
+        "name": "Entrada do Webchat",
+        "func": "// Mensagem do Webchat: {\"sessao\":\"web_ab12cd34\",\"texto\":\"Oi\"}\n// Saída 1 = segue para o Orion | Saída 2 = responde na hora (mensagem inválida)\nconst corpo = msg.payload || {};\nconst texto = String(corpo.texto || '').trim();\nconst sessao = String(corpo.sessao || '');\nif (!/^web_[a-z0-9]{1,20}$/.test(sessao) || !texto) {\n    msg.payload = { resposta: 'Não recebi a sua mensagem. Pode escrever de novo?' };\n    return [null, msg];\n}\nmsg.chatId = sessao;          // cada aba do navegador é uma conversa\nmsg.pergunta = texto;\nmsg.entradaVoz = false;\nmsg.canal = 'web';            // a parte 3 usa isto para devolver a resposta ao navegador\n// O Webchat é só texto: grava o formato para o Orion não perguntar \"texto ou áudio?\"\nflow.set('formato_' + sessao, 'texto');\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 1240,
+        "wires": [
+            [
+                "f_prompt_orion"
+            ],
+            [
+                "08f0863725191ddc"
+            ]
+        ]
+    },
+    {
+        "id": "08f0863725191ddc",
+        "type": "http response",
+        "z": "tab_orion",
+        "name": "Webchat: devolve a resposta",
+        "statusCode": "",
+        "headers": {},
+        "x": 1120,
+        "y": 1240,
+        "wires": []
+    },
+    {
+        "id": "a22aa37315d04b01",
+        "type": "function",
+        "z": "tab_orion",
+        "name": "Guarda a leitura (arduino)",
+        "func": "// Linha que o Arduino manda pelo USB (formato do decisoes): \"412,ALERTA\"\nconst partes = String(msg.payload).trim().split(',');\nconst valor = Number(partes[0]);\nconst nivel = partes[1];\n// linha incompleta ou fora do formato: ignora (acontece ao conectar o cabo)\nif (isNaN(valor) || !['NORMAL', 'ATENCAO', 'ALERTA'].includes(nivel)) return null;\nflow.set('nivel_atual', { valor: valor, nivel: nivel, hora: Date.now() });\nnode.status({ fill: nivel === 'ALERTA' ? 'red' : nivel === 'ATENCAO' ? 'yellow' : 'green', shape: 'dot', text: nivel + ' (' + valor + ')' });\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 890,
+        "y": 1320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "alerta_c1",
+        "type": "comment",
+        "z": "tab_orion",
+        "name": "6) ALERTA - avisa os guardiões quando a sentinela dá ALERTA (RN04 a RN06)",
+        "info": "Dados na memória do Node-RED: se ele reiniciar, registre o guardião de novo pelo chat.",
+        "x": 780,
+        "y": 1420,
+        "wires": []
+    },
+    {
+        "id": "alerta_inj_mor",
+        "type": "inject",
+        "z": "tab_orion",
+        "name": "Carrega moradores da maquete",
+        "props": [],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "x": 510,
+        "y": 1480,
+        "wires": [
+            [
+                "alerta_chg_mor"
+            ]
+        ]
+    },
+    {
+        "id": "alerta_chg_mor",
+        "type": "change",
+        "z": "tab_orion",
+        "name": "Moradores da maquete (fictícios)",
+        "rules": [
+            {
+                "t": "set",
+                "p": "moradores",
+                "pt": "flow",
+                "to": "[{\"id_morador\": 1, \"nome\": \"Dona Lurdes\", \"rua\": \"Rua dos Ipês\", \"numero\": \"120\", \"tipo_necessidade\": \"ACAMADO\", \"id_sentinela\": 1}, {\"id_morador\": 2, \"nome\": \"Seu Antônio\", \"rua\": \"Rua das Palmeiras\", \"numero\": \"45\", \"tipo_necessidade\": \"CADEIRANTE\", \"id_sentinela\": 1}]",
+                "tot": "json"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 850,
+        "y": 1490,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "alerta_inj_a",
+        "type": "inject",
+        "z": "tab_orion",
+        "name": "Simula Arduino: ALERTA",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "700,ALERTA",
+        "payloadType": "str",
+        "x": 580,
+        "y": 1550,
+        "wires": [
+            [
+                "alerta_fn"
+            ]
+        ]
+    },
+    {
+        "id": "alerta_inj_n",
+        "type": "inject",
+        "z": "tab_orion",
+        "name": "Simula Arduino: NORMAL",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "70,NORMAL",
+        "payloadType": "str",
+        "x": 580,
+        "y": 1590,
+        "wires": [
+            [
+                "alerta_fn"
+            ]
+        ]
+    },
+    {
+        "id": "alerta_fn",
+        "type": "function",
+        "z": "tab_orion",
+        "name": "Alerta da sentinela (RN04 e RN05)",
+        "func": "// Alerta da sentinela: RN04 (abre o alerta), RN05 (confirmações e aviso aos guardiões) e encerramento\n// Entrada: a linha do Arduino \"valor,NIVEL\" (a mesma que vai para o \"Guarda a leitura\")\n// Saída 1 = mensagem ao guardião (Telegram) | Saída 2 = voz do alerta (TTS) | Saída 3 = registro no debug\nconst partes = String(msg.payload).trim().split(',');\nconst valor = Number(partes[0]);\nconst nivel = partes[1];\nif (isNaN(valor) || !['NORMAL', 'ATENCAO', 'ALERTA'].includes(nivel)) return null;\n\nlet alerta = flow.get('alerta_atual') || null;   // só existe um alerta ABERTO por sentinela (RN04)\n\n// A água voltou ao normal: encerra o alerta aberto\nif (nivel === 'NORMAL' && alerta && alerta.status === 'ABERTO') {\n    alerta.status = 'ENCERRADO';\n    flow.set('alerta_atual', alerta);\n    node.status({ fill: 'green', shape: 'dot', text: 'alerta ' + alerta.id_alerta + ' encerrado' });\n    return [null, null, { payload: { evento: 'alerta encerrado', alerta: alerta } }];\n}\nif (nivel !== 'ALERTA' || (alerta && alerta.status === 'ABERTO')) return null;\n\n// RN04: leitura ALERTA sem alerta aberto -> nasce um novo alerta\nconst agora = new Date().toISOString();\nconst idAlerta = (flow.get('ultimo_id_alerta') || 0) + 1;\nflow.set('ultimo_id_alerta', idAlerta);\nalerta = { id_alerta: idAlerta, id_sentinela: 1, data_hora: agora, enviado_telegram: 'N', status: 'ABERTO', confirmacoes: [] };\n\nconst moradores = flow.get('moradores') || [];\nconst guardioes = flow.get('guardioes') || [];\nconst ABRIGOS = {\n    'Rua das Palmeiras': 'EMEF Vila Esperança, Rua das Palmeiras, número 300',\n    'Rua dos Ipês': 'Centro Comunitário Vila Esperança, Rua dos Ipês, número 85',\n    'Travessa Jacarandá': 'Centro Comunitário Vila Esperança, Rua dos Ipês, número 85'\n};\nconst DESCRICAO = { ACAMADO: 'pessoa acamada', CADEIRANTE: 'pessoa cadeirante', IDOSO_SOZINHO: 'pessoa idosa que mora sozinha',\n                    CRIANCA: 'criança sozinha em casa', OUTRO: 'pessoa que precisa de ajuda para sair' };\n\nconst mensagens = [], falas = [], semGuardiao = [];\nfor (const m of moradores) {\n    // RN05: cada morador da sentinela ganha uma confirmação PENDENTE\n    const conf = { id_confirmacao: idAlerta * 100 + m.id_morador, id_alerta: idAlerta, id_morador: m.id_morador,\n                   id_guardiao: null, data_hora: agora, status: 'PENDENTE' };\n    alerta.confirmacoes.push(conf);\n    // guardiões do morador: os ativos da mesma rua, no máximo 2 (RN01: prioridade 1 e 2)\n    const seus = guardioes.filter(function (g) { return g.ativo === 'S' && g.rua === m.rua; }).slice(0, 2);\n    if (seus.length === 0) { semGuardiao.push(m.nome); continue; }\n    // O texto do alerta é montado aqui, com os dados do cadastro: o LLM nunca escreve o alerta\n    const abrigo = ABRIGOS[m.rua] || 'o abrigo mais próximo';\n    const texto = 'ALERTA DE ENCHENTE - Córrego Vila Esperança.\\n' +\n        'Busque agora ' + m.nome + ' (' + (DESCRICAO[m.tipo_necessidade] || 'precisa de ajuda') + ') na ' + m.rua + ', número ' + m.numero + '.\\n' +\n        'Leve para: ' + abrigo + '.\\n' +\n        'Quando estiver em segurança, toque em Retirei.';\n    const fala = 'Alerta de enchente no Córrego Vila Esperança. Busque agora ' + m.nome + ', na ' + m.rua +\n        ', número ' + m.numero + ', e leve para ' + abrigo + '.';\n    for (const g of seus) {      // RN09: cada guardião recebe só o morador que protege\n        mensagens.push({ payload: { chatId: g.chatId, type: 'message', content: texto,\n            options: { reply_markup: JSON.stringify({ inline_keyboard: [[{ text: 'Retirei', callback_data: 'retirei:' + conf.id_confirmacao }]] }) } } });\n        falas.push({ chatId: g.chatId, textoFala: fala, resposta: texto });\n    }\n}\nalerta.enviado_telegram = mensagens.length > 0 ? 'S' : 'N';\nflow.set('alerta_atual', alerta);\nnode.status({ fill: 'red', shape: 'dot', text: 'ALERTA ' + idAlerta + ' · ' + mensagens.length + ' aviso(s) enviado(s)' });\nif (semGuardiao.length) node.warn('Morador sem guardião registrado: ' + semGuardiao.join(', '));\nreturn [mensagens, falas, { payload: { evento: 'alerta aberto', alerta: alerta } }];\n",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 880,
+        "y": 1560,
+        "wires": [
+            [
+                "f1c53e1a1adb1aaa"
+            ],
+            [
+                "alerta_call_tts"
+            ],
+            [
+                "alerta_dbg"
+            ]
+        ]
+    },
+    {
+        "id": "alerta_call_tts",
+        "type": "link call",
+        "z": "tab_orion",
+        "name": "Voz do alerta (TTS)",
+        "links": [
+            "lin_tts_orion"
+        ],
+        "linkType": "static",
+        "timeout": "60",
+        "x": 1170,
+        "y": 1570,
+        "wires": [
+            [
+                "895721a9b75204aa"
+            ]
+        ]
+    },
+    {
+        "id": "alerta_ev",
+        "type": "telegram event",
+        "z": "tab_orion",
+        "name": "Toque em Retirei",
+        "bot": "bot_orion",
+        "event": "callback_query",
+        "autoanswer": true,
+        "x": 580,
+        "y": 1660,
+        "wires": [
+            [
+                "alerta_fn_ret"
+            ]
+        ]
+    },
+    {
+        "id": "alerta_fn_ret",
+        "type": "function",
+        "z": "tab_orion",
+        "name": "Confirma a retirada (RN06)",
+        "func": "// RN06: o guardião tocou em \"Retirei\" no aviso do alerta\n// Saída 1 = resposta ao guardião (Telegram) | Saída 2 = painel de pendências no debug\nconst p = msg.payload || {};\nconst dados = String(p.content || '');\nif (!dados.startsWith('retirei:')) return null;\nconst idConf = Number(dados.split(':')[1]);\nconst chat = p.chatId;\nfunction responder(texto) { return [{ payload: { chatId: chat, type: 'message', content: texto } }, null]; }\n\nconst alerta = flow.get('alerta_atual');\nconst conf = alerta ? alerta.confirmacoes.find(function (c) { return c.id_confirmacao === idConf; }) : null;\nif (!conf) return responder('Não encontrei esse alerta.');\nif (alerta.status !== 'ABERTO') return responder('Este alerta já foi encerrado.');\nconst morador = (flow.get('moradores') || []).find(function (m) { return m.id_morador === conf.id_morador; });\nconst nome = morador ? morador.nome : 'o morador';\n// Só um guardião do próprio morador pode confirmar a retirada (RN09)\nconst ehGuardiao = (flow.get('guardioes') || []).some(function (g) { return g.chatId === chat && morador && g.rua === morador.rua; });\nif (!ehGuardiao) return responder('Você não é guardião de ' + nome + '.');\nif (conf.status === 'RETIRADO') return responder('A retirada de ' + nome + ' já foi confirmada.');\n\nconf.status = 'RETIRADO';\nconf.id_guardiao = chat;\nconf.data_hora = new Date().toISOString();       // a data_hora passa a ser o momento da retirada\nflow.set('alerta_atual', alerta);\n\n// F4: painel de pendências (moradores que ainda estão em casa - RN07)\nconst pendentes = alerta.confirmacoes.filter(function (c) { return c.status === 'PENDENTE'; });\nnode.status({ fill: pendentes.length ? 'yellow' : 'green', shape: 'dot',\n              text: 'pendentes: ' + pendentes.length + ' de ' + alerta.confirmacoes.length });\nconst hora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });\nreturn [\n    { payload: { chatId: chat, type: 'message', content: 'Obrigado! A retirada de ' + nome + ' foi confirmada às ' + hora + '. A Defesa Civil já sabe que a pessoa está em segurança.' } },\n    { payload: { evento: 'retirada confirmada', morador: nome, pendentes: pendentes.length, total: alerta.confirmacoes.length } }\n];\n",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 880,
+        "y": 1660,
+        "wires": [
+            [
+                "f1c53e1a1adb1aaa"
+            ],
+            [
+                "alerta_dbg"
+            ]
+        ]
+    },
+    {
+        "id": "alerta_dbg",
+        "type": "debug",
+        "z": "tab_orion",
+        "name": "Alertas e pendências",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1180,
+        "y": 1640,
+        "wires": []
+    },
+    {
+        "id": "f1c53e1a1adb1aaa",
+        "type": "telegram sender",
+        "z": "tab_orion",
+        "name": "Telegram (saída)",
+        "bot": "bot_orion",
+        "haserroroutput": false,
+        "outputs": 1,
+        "x": 1330,
+        "y": 1440,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "895721a9b75204aa",
+        "type": "function",
+        "z": "tab_orion",
+        "name": "Envia a voz",
+        "func": "// Saída 1 = Telegram (voz, ou texto se a voz falhar) | Saída 2 = debug (testes sem Telegram)\nif (!Buffer.isBuffer(msg.audioResposta)) {            // a voz falhou: manda o texto, para o usuário não ficar sem resposta\n    node.warn('Sem áudio; enviando em texto.');\n    if (msg.teste) return [null, { payload: 'sem áudio (voz indisponível): ' + msg.resposta }];\n    return [{ payload: { chatId: msg.chatId, type: 'message', content: msg.resposta } }, null];\n}\nif (msg.teste) return [null, { payload: 'MP3 gerado: ' + Math.round(msg.audioResposta.length / 1024) + ' KB' }];\nreturn [{\n    payload: {\n        chatId: msg.chatId,\n        type: 'voice',\n        content: msg.audioResposta,\n        fileOptions: { filename: 'resposta.mp3', contentType: 'audio/mpeg' }\n    }\n}, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1550,
+        "y": 1520,
+        "wires": [
+            [
+                "f1c53e1a1adb1aaa"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "bot_orion",
+        "type": "telegram bot",
+        "z": "tab_orion",
+        "botname": "Orion_bot",
+        "usernames": "",
+        "chatids": "",
+        "baseapiurl": "",
+        "testenvironment": false,
+        "updatemode": "polling",
+        "pollinterval": "300",
+        "usesocks": false,
+        "sockshost": "",
+        "socksport": "6667",
+        "socksusername": "anonymous",
+        "sockspassword": "",
+        "bothost": "",
+        "botpath": "",
+        "localbothost": "",
+        "localbotport": "8443",
+        "publicbotport": "8443",
+        "privatekey": "",
+        "certificate": "",
+        "useselfsignedcertificate": false,
+        "sslterminated": false,
+        "verboselogging": false
+    },
+    {
+        "id": "b88e3330779695e3",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-telegrambot": "19.0.3"
+        }
+    }
+]
