@@ -85,7 +85,6 @@ Documentação: [funcional](docs/documento-funcional.pdf) · [banco de dados](do
 | Laura Fagundes | [@Laur3ty](https://github.com/Laur3ty) |
 | Paulo  Sobreira | [@pulinnh](https://github.com/pulinnh) |
 
-**Minha participação (Paulo):** liderei a equipe, propus a ideia, defini as etapas do desenvolvimento e fiz o chatbot e a parte em Python.
 
 O site também está no [repositório da Laura](https://github.com/Laur3ty/Orion).
 
