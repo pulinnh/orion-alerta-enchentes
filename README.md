@@ -80,10 +80,10 @@ Documentação: [funcional](docs/documento-funcional.pdf) · [banco de dados](do
 
 | Integrante | GitHub |
 |---|---|
-| Anna Júlia de Albuquerque Martins | [@jumartinz](https://github.com/jumartinz) |
-| Gabriel Cunha dos Santos | [@BielFiap](https://github.com/BielFiap) |
-| Laura Fagundes Pereira | [@Laur3ty](https://github.com/Laur3ty) |
-| Paulo Guilherme Sobreira Althaus | [@pulinnh](https://github.com/pulinnh) |
+| Anna Júlia Martins | [@jumartinz](https://github.com/jumartinz) |
+| Gabriel Cunha | [@BielFiap](https://github.com/BielFiap) |
+| Laura Fagundes | [@Laur3ty](https://github.com/Laur3ty) |
+| Paulo  Sobreira | [@pulinnh](https://github.com/pulinnh) |
 
 **Minha participação (Paulo):** liderei a equipe, propus a ideia, defini as etapas do desenvolvimento e fiz o chatbot e a parte em Python.
 
